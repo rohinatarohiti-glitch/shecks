@@ -1,0 +1,1407 @@
+<!--
+  SYSTEME.IO RAW HTML WIDGET (Pre-Configured for https://shecks-3d2r.onrender.com)
+  Paste this entire file into a Systeme.io "Raw HTML" element, save, and open your LIVE page URL.
+-->
+<div id="yt-ext-player" data-version="2.1.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    #yt-ext-player {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      text-align: left;
+      color: #f1f5f9;
+      background-color: #0f0f0f;
+      border: 1px solid #272727;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    #yt-ext-player *,
+    #yt-ext-player *::before,
+    #yt-ext-player *::after {
+      box-sizing: border-box;
+    }
+
+    #yt-ext-player .ye-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    #yt-ext-player .ye-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    #yt-ext-player .ye-play-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 20px;
+      border-radius: 5px;
+      background-color: #ff0000;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    #yt-ext-player .ye-search-wrap {
+      display: flex;
+      flex: 1 1 300px;
+      min-width: 220px;
+    }
+
+    #yt-ext-player .ye-url-input {
+      flex: 1;
+      height: 38px;
+      padding: 0 14px;
+      background-color: #121212;
+      border: 1px solid #303030;
+      border-right: 0;
+      border-radius: 20px 0 0 20px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    #yt-ext-player .ye-url-input:focus {
+      border-color: #3ea6ff;
+    }
+
+    #yt-ext-player .ye-watch-btn {
+      height: 38px;
+      padding: 0 18px;
+      background-color: #222222;
+      border: 1px solid #303030;
+      border-radius: 0 20px 20px 0;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #yt-ext-player .ye-watch-btn:hover {
+      background-color: #303030;
+    }
+
+    #yt-ext-player .ye-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    #yt-ext-player .ye-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 18px;
+      border: 1px solid #303030;
+      background-color: #222222;
+      color: #f1f5f9;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    #yt-ext-player .ye-chip-btn:hover:not(:disabled) {
+      background-color: #303030;
+    }
+
+    #yt-ext-player .ye-chip-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    #yt-ext-player .ye-chip-active {
+      background-color: #052e16;
+      border-color: #16a34a;
+      color: #bbf7d0;
+    }
+
+    #yt-ext-player .ye-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #71717a;
+      display: inline-block;
+    }
+
+    #yt-ext-player .ye-dot-ok { background-color: #22c55e; }
+    #yt-ext-player .ye-dot-warn { background-color: #eab308; }
+    #yt-ext-player .ye-dot-err { background-color: #ef4444; }
+
+    #yt-ext-player .ye-drawer {
+      display: none;
+      background-color: #181818;
+      border: 1px solid #303030;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    #yt-ext-player .ye-drawer.ye-open {
+      display: block;
+    }
+
+    #yt-ext-player .ye-drawer-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #d4d4d8;
+      margin: 0 0 8px 0;
+    }
+
+    #yt-ext-player .ye-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px;
+      background-color: #0f0f0f;
+      border: 1px solid #303030;
+      border-radius: 8px;
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      resize: vertical;
+      outline: none;
+    }
+
+    #yt-ext-player .ye-textarea:focus,
+    #yt-ext-player .ye-input:focus,
+    #yt-ext-player .ye-select:focus {
+      border-color: #3ea6ff;
+    }
+
+    #yt-ext-player .ye-input,
+    #yt-ext-player .ye-select {
+      height: 34px;
+      padding: 0 10px;
+      background-color: #0f0f0f;
+      border: 1px solid #303030;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    #yt-ext-player .ye-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #yt-ext-player .ye-player-stage {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background-color: #000000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #272727;
+    }
+
+    #yt-ext-player .ye-player-slot,
+    #yt-ext-player .ye-player-stage iframe,
+    #yt-ext-player .ye-player-stage video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background-color: #000000;
+    }
+
+    #yt-ext-player .ye-placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+      color: #a1a1aa;
+      font-size: 14px;
+    }
+
+    #yt-ext-player .ye-info-bar {
+      margin-top: 12px;
+    }
+
+    #yt-ext-player .ye-video-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    #yt-ext-player .ye-video-meta {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+
+    #yt-ext-player .ye-ext-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background-color: #181818;
+      border: 1px solid #2c2c2c;
+      border-radius: 10px;
+    }
+
+    #yt-ext-player .ye-ext-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #yt-ext-player .ye-split-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    #yt-ext-player .ye-dl-main {
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid #16a34a;
+      border-right: 1px solid #15803d;
+      border-radius: 18px 0 0 18px;
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #yt-ext-player .ye-dl-main:hover:not(:disabled) {
+      background-color: #15803d;
+    }
+
+    #yt-ext-player .ye-dl-caret {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #16a34a;
+      border-left: 0;
+      border-radius: 0 18px 18px 0;
+      background-color: #15803d;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #yt-ext-player .ye-dl-caret:hover:not(:disabled) {
+      background-color: #166534;
+    }
+
+    #yt-ext-player .ye-dl-main:disabled,
+    #yt-ext-player .ye-dl-caret:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    #yt-ext-player .ye-menu-panel {
+      display: none;
+      margin-top: 10px;
+      background-color: #181818;
+      border: 1px solid #303030;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    #yt-ext-player .ye-menu-panel.ye-open {
+      display: block;
+    }
+
+    #yt-ext-player .ye-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #2c2c2c;
+      padding-bottom: 8px;
+    }
+
+    #yt-ext-player .ye-tab {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid #303030;
+      background-color: #222222;
+      color: #d4d4d8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #yt-ext-player .ye-tab-active {
+      background-color: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    #yt-ext-player .ye-fmt-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+    }
+
+    #yt-ext-player .ye-fmt-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      background-color: #121212;
+      border: 1px solid #2c2c2c;
+      border-radius: 8px;
+    }
+
+    #yt-ext-player .ye-fmt-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    #yt-ext-player .ye-fmt-res {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    #yt-ext-player .ye-fmt-sub {
+      font-size: 11px;
+      color: #a1a1aa;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    #yt-ext-player .ye-badge-uhd {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      background-color: #1e3a8a;
+      color: #bfdbfe;
+    }
+
+    #yt-ext-player .ye-btn-sm {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 6px;
+      border: 1px solid #3f3f46;
+      background-color: #27272a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #yt-ext-player .ye-btn-sm:hover:not(:disabled) {
+      background-color: #3f3f46;
+    }
+
+    #yt-ext-player .ye-btn-sm:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    #yt-ext-player .ye-btn-green {
+      background-color: #15803d;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    #yt-ext-player .ye-btn-green:hover:not(:disabled) {
+      background-color: #166534;
+    }
+
+    #yt-ext-player .ye-btn-blue {
+      background-color: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    #yt-ext-player .ye-btn-blue:hover:not(:disabled) {
+      background-color: #1d4ed8;
+    }
+
+    #yt-ext-player .ye-btn-red {
+      background-color: #991b1b;
+      border-color: #991b1b;
+      color: #ffffff;
+    }
+
+    #yt-ext-player .ye-btn-red:hover:not(:disabled) {
+      background-color: #7f1d1d;
+    }
+
+    #yt-ext-player .ye-chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    #yt-ext-player .ye-chapter-chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid #303030;
+      background-color: #121212;
+      color: #e4e4e7;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    #yt-ext-player .ye-chapter-chip:hover {
+      border-color: #3ea6ff;
+      color: #ffffff;
+    }
+
+    #yt-ext-player .ye-status {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #a1a1aa;
+      min-height: 18px;
+    }
+
+    #yt-ext-player .ye-ok { color: #86efac; }
+    #yt-ext-player .ye-err { color: #fca5a5; }
+    #yt-ext-player .ye-busy { color: #93c5fd; }
+
+    #yt-ext-player .ye-hidden {
+      display: none;
+    }
+  </style>
+
+  <!-- TOP BAR -->
+  <div class="ye-topbar">
+    <div class="ye-brand">
+      <span class="ye-play-badge">&#9654;</span>
+      <span>YT Player</span>
+    </div>
+
+    <div class="ye-search-wrap">
+      <input type="text" id="ye-url-input" class="ye-url-input" placeholder="Paste YouTube video link (watch?v=, youtu.be/, shorts/)...">
+      <button type="button" id="ye-watch-btn" class="ye-watch-btn">Watch</button>
+    </div>
+
+    <div class="ye-top-actions">
+      <button type="button" id="ye-cookies-toggle" class="ye-chip-btn">
+        <span class="ye-dot" id="ye-cookies-dot"></span>
+        <span id="ye-cookies-label">YouTube Cookies</span>
+      </button>
+      <button type="button" id="ye-server-toggle" class="ye-chip-btn" title="Configure Backend Server URL">
+        <span class="ye-dot" id="ye-server-dot"></span>
+        <span id="ye-server-label">Server</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- YOUTUBE COOKIES DRAWER -->
+  <div id="ye-cookies-drawer" class="ye-drawer">
+    <div class="ye-drawer-title">YouTube Cookies (Supports Netscape cookies.txt &amp; Cookie-Editor JSON)</div>
+    <textarea
+      id="ye-cookies-input"
+      class="ye-textarea"
+      placeholder="Paste your YouTube cookies here (Netscape cookies.txt OR JSON from Cookie-Editor), or upload a file..."
+    ></textarea>
+    <div class="ye-row" style="margin-top: 8px;">
+      <button type="button" id="ye-upload-cookies-btn" class="ye-btn-sm">Upload .TXT / .JSON</button>
+      <input type="file" id="ye-upload-cookies-file" class="ye-hidden" accept=".txt,.json,text/plain,application/json">
+      <button type="button" id="ye-save-cookies-btn" class="ye-btn-sm ye-btn-blue">Save &amp; Apply Cookies</button>
+      <button type="button" id="ye-clear-cookies-btn" class="ye-btn-sm ye-btn-red">Clear Cookies</button>
+      <span id="ye-cookies-msg" class="ye-status" style="margin-top: 0;"></span>
+    </div>
+  </div>
+
+  <!-- SERVER URL DRAWER -->
+  <div id="ye-server-drawer" class="ye-drawer">
+    <div class="ye-drawer-title">Download Engine Server URL</div>
+    <div class="ye-row">
+      <input type="text" id="ye-server-input" class="ye-input" style="flex: 1 1 280px;" placeholder="https://shecks-3d2r.onrender.com">
+      <button type="button" id="ye-save-server-btn" class="ye-btn-sm ye-btn-blue">Save &amp; Test</button>
+    </div>
+  </div>
+
+  <!-- MAIN 16:9 YOUTUBE PLAYER -->
+  <div class="ye-player-stage">
+    <div id="ye-placeholder" class="ye-placeholder">
+      <div>Paste any YouTube video URL in the top bar and click <strong>Watch</strong>.</div>
+      <div style="font-size: 12px; color: #71717a;">Your extension-style Download, MP3, Clip, Thumbnail &amp; Subtitle controls appear right below the player.</div>
+    </div>
+    <div id="ye-yt-slot" class="ye-player-slot ye-hidden"></div>
+    <video id="ye-html5-slot" class="ye-hidden" controls playsinline></video>
+  </div>
+
+  <!-- VIDEO TITLE & CHANNEL INFO -->
+  <div class="ye-info-bar">
+    <h2 id="ye-video-title" class="ye-video-title">Ready to Watch</h2>
+    <div id="ye-video-meta" class="ye-video-meta">Connected backend: https://shecks-3d2r.onrender.com</div>
+  </div>
+
+  <!-- EXTENSION-STYLE ACTION BAR DIRECTLY UNDER THE VIDEO PLAYER -->
+  <div class="ye-ext-bar">
+    <div class="ye-ext-group">
+      <div class="ye-split-wrap">
+        <button type="button" id="ye-dl-quick-btn" class="ye-dl-main" disabled>Download Highest</button>
+        <button type="button" id="ye-dl-menu-btn" class="ye-dl-caret" disabled title="Choose Quality / MP3">&#9662;</button>
+      </div>
+      <button type="button" id="ye-mp3-quick-btn" class="ye-chip-btn" disabled>MP3 Audio</button>
+      <button type="button" id="ye-clip-toggle-btn" class="ye-chip-btn" disabled>Cut / Clip</button>
+      <button type="button" id="ye-thumb-btn" class="ye-chip-btn" disabled>Thumbnail HD</button>
+      <button type="button" id="ye-sub-toggle-btn" class="ye-chip-btn" disabled>Subtitles</button>
+    </div>
+
+    <div class="ye-ext-group">
+      <button type="button" id="ye-loop-btn" class="ye-chip-btn" disabled>Loop: Off</button>
+      <button type="button" id="ye-stream-mode-btn" class="ye-chip-btn" disabled title="Play directly via your YouTube cookies">Cookie Stream</button>
+    </div>
+  </div>
+
+  <!-- EXTENSION FORMAT DROPDOWN MENU -->
+  <div id="ye-format-panel" class="ye-menu-panel">
+    <div class="ye-tabs">
+      <button type="button" class="ye-tab ye-tab-active" data-tab="video">Video (MP4)</button>
+      <button type="button" class="ye-tab" data-tab="audio">Audio (MP3 / M4A)</button>
+      <button type="button" class="ye-tab" data-tab="subs">Subtitles (SRT)</button>
+    </div>
+    <div id="ye-tab-video" class="ye-fmt-list"></div>
+    <div id="ye-tab-audio" class="ye-fmt-list ye-hidden"></div>
+    <div id="ye-tab-subs" class="ye-fmt-list ye-hidden"></div>
+  </div>
+
+  <!-- EXTENSION INLINE CLIPPER PANEL -->
+  <div id="ye-clip-panel" class="ye-menu-panel">
+    <div class="ye-drawer-title">Download Selected Timestamp Clip (Without Downloading Full Video)</div>
+    <div class="ye-row">
+      <input type="text" id="ye-clip-start" class="ye-input" style="width: 84px; text-align: center; font-family: 'JetBrains Mono', monospace;" value="0:00" placeholder="0:00">
+      <button type="button" id="ye-grab-start" class="ye-btn-sm">Set Start</button>
+      <input type="text" id="ye-clip-end" class="ye-input" style="width: 84px; text-align: center; font-family: 'JetBrains Mono', monospace;" value="0:30" placeholder="0:30">
+      <button type="button" id="ye-grab-end" class="ye-btn-sm">Set End</button>
+      <select id="ye-clip-quality" class="ye-select">
+        <option value="best">Highest Quality (MP4)</option>
+      </select>
+      <button type="button" id="ye-clip-dl-video" class="ye-btn-sm ye-btn-green">Download Video Clip</button>
+      <button type="button" id="ye-clip-dl-mp3" class="ye-btn-sm ye-btn-blue">Download MP3 Clip</button>
+    </div>
+    <div id="ye-chapters-wrap" class="ye-chapters"></div>
+  </div>
+
+  <!-- STATUS LINE -->
+  <div id="ye-status" class="ye-status"></div>
+
+  <script>
+    (function () {
+      if (window.__YT_EXT_PLAYER_SHECKS__) return;
+      window.__YT_EXT_PLAYER_SHECKS__ = true;
+
+      var DEFAULT_SERVER_URL = 'https://shecks-3d2r.onrender.com';
+
+      var KEY_SERVER = 'yt_ext_shecks_server_url';
+      var KEY_COOKIES = 'yt_ext_cookies_raw';
+
+      var state = {
+        serverUrl: localStorage.getItem(KEY_SERVER) || DEFAULT_SERVER_URL,
+        cookiesRaw: localStorage.getItem(KEY_COOKIES) || '',
+        backendKind: 'ext', // 'ext' (app.py) or 'uhd' (legacy server.py)
+        ytReady: false,
+        ytPlayer: null,
+        videoId: '',
+        videoUrl: '',
+        videoInfo: null,
+        loopEnabled: false,
+        playMode: 'embed'
+      };
+
+      var el = {
+        urlInput: document.getElementById('ye-url-input'),
+        watchBtn: document.getElementById('ye-watch-btn'),
+        cookiesToggle: document.getElementById('ye-cookies-toggle'),
+        cookiesDot: document.getElementById('ye-cookies-dot'),
+        cookiesLabel: document.getElementById('ye-cookies-label'),
+        cookiesDrawer: document.getElementById('ye-cookies-drawer'),
+        cookiesInput: document.getElementById('ye-cookies-input'),
+        uploadCookiesBtn: document.getElementById('ye-upload-cookies-btn'),
+        uploadCookiesFile: document.getElementById('ye-upload-cookies-file'),
+        saveCookiesBtn: document.getElementById('ye-save-cookies-btn'),
+        clearCookiesBtn: document.getElementById('ye-clear-cookies-btn'),
+        cookiesMsg: document.getElementById('ye-cookies-msg'),
+        serverToggle: document.getElementById('ye-server-toggle'),
+        serverDot: document.getElementById('ye-server-dot'),
+        serverLabel: document.getElementById('ye-server-label'),
+        serverDrawer: document.getElementById('ye-server-drawer'),
+        serverInput: document.getElementById('ye-server-input'),
+        saveServerBtn: document.getElementById('ye-save-server-btn'),
+        placeholder: document.getElementById('ye-placeholder'),
+        ytSlot: document.getElementById('ye-yt-slot'),
+        html5Slot: document.getElementById('ye-html5-slot'),
+        videoTitle: document.getElementById('ye-video-title'),
+        videoMeta: document.getElementById('ye-video-meta'),
+        dlQuickBtn: document.getElementById('ye-dl-quick-btn'),
+        dlMenuBtn: document.getElementById('ye-dl-menu-btn'),
+        mp3QuickBtn: document.getElementById('ye-mp3-quick-btn'),
+        clipToggleBtn: document.getElementById('ye-clip-toggle-btn'),
+        thumbBtn: document.getElementById('ye-thumb-btn'),
+        subToggleBtn: document.getElementById('ye-sub-toggle-btn'),
+        loopBtn: document.getElementById('ye-loop-btn'),
+        streamModeBtn: document.getElementById('ye-stream-mode-btn'),
+        formatPanel: document.getElementById('ye-format-panel'),
+        tabVideo: document.getElementById('ye-tab-video'),
+        tabAudio: document.getElementById('ye-tab-audio'),
+        tabSubs: document.getElementById('ye-tab-subs'),
+        clipPanel: document.getElementById('ye-clip-panel'),
+        clipStart: document.getElementById('ye-clip-start'),
+        clipEnd: document.getElementById('ye-clip-end'),
+        grabStart: document.getElementById('ye-grab-start'),
+        grabEnd: document.getElementById('ye-grab-end'),
+        clipQuality: document.getElementById('ye-clip-quality'),
+        clipDlVideo: document.getElementById('ye-clip-dl-video'),
+        clipDlMp3: document.getElementById('ye-clip-dl-mp3'),
+        chaptersWrap: document.getElementById('ye-chapters-wrap'),
+        status: document.getElementById('ye-status')
+      };
+
+      el.serverInput.value = state.serverUrl;
+      el.cookiesInput.value = state.cookiesRaw;
+
+      function apiUrl(path) {
+        var base = (state.serverUrl || DEFAULT_SERVER_URL).trim().replace(/\/+$/, '');
+        return base + path;
+      }
+
+      async function safeReadJson(res) {
+        var txt = await res.text();
+        try {
+          return { ok: true, data: JSON.parse(txt), raw: txt };
+        } catch (e) {
+          return { ok: false, data: null, raw: txt };
+        }
+      }
+
+      function setStatus(type, text) {
+        el.status.className = 'ye-status ' + (type === 'ok' ? 'ye-ok' : type === 'err' ? 'ye-err' : type === 'busy' ? 'ye-busy' : '');
+        el.status.textContent = text;
+      }
+
+      function formatSeconds(sec) {
+        var total = Math.max(0, Math.floor(Number(sec) || 0));
+        var h = Math.floor(total / 3600);
+        var m = Math.floor((total % 3600) / 60);
+        var s = total % 60;
+        var mm = (h > 0 && m < 10 ? '0' : '') + m;
+        var ss = (s < 10 ? '0' : '') + s;
+        return h > 0 ? (h + ':' + mm + ':' + ss) : (mm + ':' + ss);
+      }
+
+      function parseTimeToSec(str) {
+        var raw = String(str || '').trim();
+        if (!raw) return null;
+        if (/^\d+(\.\d+)?$/.test(raw)) return Math.floor(parseFloat(raw));
+        var parts = raw.split(':').map(Number);
+        if (parts.some(function (n) { return isNaN(n) || n < 0; })) return null;
+        if (parts.length === 2) return Math.floor(parts[0] * 60 + parts[1]);
+        if (parts.length === 3) return Math.floor(parts[0] * 3600 + parts[1] * 60 + parts[2]);
+        return null;
+      }
+
+      function extractVideoId(str) {
+        var s = String(str || '').trim();
+        var pats = [
+          /(?:youtube\.com\/watch\?(?:.*&)?v=)([a-zA-Z0-9_-]{11})/,
+          /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+          /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+          /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+          /(?:youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
+          /^([a-zA-Z0-9_-]{11})$/
+        ];
+        for (var i = 0; i < pats.length; i++) {
+          var m = s.match(pats[i]);
+          if (m && m[1]) return m[1];
+        }
+        return '';
+      }
+
+      function isYtDomain(domain) {
+        var d = String(domain || '').trim().toLowerCase().replace(/^\./, '');
+        if (!d) return false;
+        var allowed = ['youtube.com', 'youtu.be', 'googlevideo.com', 'ytimg.com', 'google.com'];
+        for (var i = 0; i < allowed.length; i++) {
+          if (d === allowed[i] || d.slice(-(allowed[i].length + 1)) === '.' + allowed[i]) return true;
+        }
+        return false;
+      }
+
+      function filterYouTubeCookies(raw) {
+        var s = String(raw || '').trim();
+        if (!s) return { text: '', count: 0, total: 0 };
+        var total = 0;
+        var kept = 0;
+        var out = ['# Netscape HTTP Cookie File'];
+
+        if (s.charAt(0) === '[' || s.charAt(0) === '{') {
+          try {
+            var parsed = JSON.parse(s);
+            var items = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.cookies) ? parsed.cookies : []);
+            items.forEach(function (c) {
+              if (!c || typeof c !== 'object') return;
+              var domain = String(c.domain || '').trim();
+              var name = String(c.name || '').trim();
+              if (!domain || !name) return;
+              total++;
+              if (!isYtDomain(domain)) return;
+              var incSub = domain.charAt(0) === '.' ? 'TRUE' : 'FALSE';
+              var path = String(c.path || '/');
+              var sec = c.secure ? 'TRUE' : 'FALSE';
+              var exp = parseInt(c.expirationDate || c.expiry || 0, 10) || 0;
+              out.push([domain, incSub, path, sec, exp, name, String(c.value || '')].join('\t'));
+              kept++;
+            });
+            return { text: kept > 0 ? out.join('\n') + '\n' : '', count: kept, total: total };
+          } catch (e) {}
+        }
+
+        s.split(/\r?\n/).forEach(function (line) {
+          var t = line.trim();
+          if (!t) return;
+          var domainCheck = '';
+          var parts = t.split('\t');
+          if (t.indexOf('#HttpOnly_') === 0) {
+            domainCheck = parts[0].slice('#HttpOnly_'.length);
+          } else if (t.charAt(0) === '#') {
+            return;
+          } else {
+            domainCheck = parts[0] || '';
+          }
+          if (parts.length >= 6) {
+            total++;
+            if (isYtDomain(domainCheck)) {
+              out.push(t);
+              kept++;
+            }
+          }
+        });
+        return { text: kept > 0 ? out.join('\n') + '\n' : '', count: kept, total: total };
+      }
+
+      function countCookies(raw) {
+        return filterYouTubeCookies(raw).count;
+      }
+
+      function syncCookieUI(accountName) {
+        var n = countCookies(state.cookiesRaw);
+        if (n > 0) {
+          el.cookiesDot.className = 'ye-dot ye-dot-ok';
+          el.cookiesLabel.textContent = accountName ? ('Cookies: ' + accountName) : ('Cookies (' + n + ')');
+          el.cookiesToggle.classList.add('ye-chip-active');
+        } else {
+          el.cookiesDot.className = 'ye-dot';
+          el.cookiesLabel.textContent = 'YouTube Cookies';
+          el.cookiesToggle.classList.remove('ye-chip-active');
+        }
+      }
+
+      function loadYouTubeApi() {
+        if (window.YT && window.YT.Player) {
+          state.ytReady = true;
+          return;
+        }
+        var prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          if (typeof prev === 'function') prev();
+          state.ytReady = true;
+          if (state.videoId && state.playMode === 'embed') mountEmbed(state.videoId);
+        };
+        if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+          var tag = document.createElement('script');
+          tag.src = 'https://www.youtube.com/iframe_api';
+          document.head.appendChild(tag);
+        }
+      }
+
+      function mountEmbed(videoId) {
+        el.placeholder.classList.add('ye-hidden');
+        el.html5Slot.pause();
+        el.html5Slot.removeAttribute('src');
+        el.html5Slot.classList.add('ye-hidden');
+        el.ytSlot.classList.remove('ye-hidden');
+
+        if (!state.ytReady) return;
+        if (state.ytPlayer && typeof state.ytPlayer.loadVideoById === 'function') {
+          state.ytPlayer.loadVideoById(videoId);
+          return;
+        }
+        el.ytSlot.innerHTML = '<div id="ye-yt-inner"></div>';
+        state.ytPlayer = new window.YT.Player('ye-yt-inner', {
+          videoId: videoId,
+          playerVars: { rel: 0, modestbranding: 1, playsinline: 1, vq: 'highres' },
+          events: {
+            onReady: function (ev) {
+              try {
+                if (ev.target.setPlaybackQualityRange) ev.target.setPlaybackQualityRange('hd1080', 'highres');
+                if (ev.target.setPlaybackQuality) ev.target.setPlaybackQuality('highres');
+              } catch (e) {}
+            },
+            onStateChange: function (ev) {
+              if (ev.data === window.YT.PlayerState.ENDED && state.loopEnabled) {
+                ev.target.seekTo(0, true);
+                ev.target.playVideo();
+              }
+            }
+          }
+        });
+      }
+
+      async function mountCookieStream() {
+        if (!state.videoUrl) return;
+        setStatus('busy', 'Opening cookie-authenticated video stream...');
+        if (state.ytPlayer && typeof state.ytPlayer.pauseVideo === 'function') {
+          try { state.ytPlayer.pauseVideo(); } catch (e) {}
+        }
+        el.ytSlot.classList.add('ye-hidden');
+        el.placeholder.classList.add('ye-hidden');
+        el.html5Slot.classList.remove('ye-hidden');
+        el.html5Slot.loop = state.loopEnabled;
+
+        try {
+          var res = await fetch(apiUrl('/api/stream-ticket'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: state.videoUrl, cookies_txt: state.cookiesRaw })
+          });
+          var parsed = await safeReadJson(res);
+          if (!res.ok || !parsed.ok || (parsed.data && parsed.data.error)) {
+            setStatus('err', (parsed.data && parsed.data.error) || 'Cookie Stream requires app.py deployed on Render.');
+            return;
+          }
+          el.html5Slot.src = apiUrl('/api/stream/' + encodeURIComponent(parsed.data.ticket));
+          el.html5Slot.play().catch(function () {});
+          setStatus('ok', 'Playing authenticated stream (' + (parsed.data.resolution || 'HD') + ') via your YouTube cookies.');
+        } catch (err) {
+          setStatus('err', 'Stream error: ' + err.message);
+        }
+      }
+
+      async function checkServer() {
+        el.serverDot.className = 'ye-dot ye-dot-warn';
+        el.serverLabel.textContent = 'Waking...';
+        try {
+          var res = await fetch(apiUrl('/api/health'));
+          var parsed = await safeReadJson(res);
+          if (res.ok && parsed.ok && parsed.data) {
+            var info = parsed.data;
+            state.backendKind = (typeof info.clipping !== 'undefined' && typeof info.deno === 'undefined') ? 'uhd' : 'ext';
+            el.serverDot.className = 'ye-dot ' + (info.ffmpeg ? 'ye-dot-ok' : 'ye-dot-warn');
+            el.serverLabel.textContent = info.ffmpeg ? 'Online' : 'No FFmpeg';
+            return true;
+          }
+        } catch (e) {}
+        el.serverDot.className = 'ye-dot ye-dot-err';
+        el.serverLabel.textContent = 'Offline';
+        return false;
+      }
+
+      async function saveAndVerifyCookies() {
+        var raw = el.cookiesInput.value.trim();
+        if (!raw) {
+          state.cookiesRaw = '';
+          localStorage.removeItem(KEY_COOKIES);
+          syncCookieUI('');
+          el.cookiesMsg.className = 'ye-status';
+          el.cookiesMsg.textContent = 'Cookies cleared.';
+          return;
+        }
+        var filtered = filterYouTubeCookies(raw);
+        if (filtered.count === 0) {
+          el.cookiesMsg.className = 'ye-status ye-err';
+          el.cookiesMsg.textContent = 'No YouTube/Google cookies found in this file. Open youtube.com while logged in and export cookies for youtube.com.';
+          return;
+        }
+        state.cookiesRaw = filtered.text;
+        el.cookiesInput.value = filtered.text;
+        localStorage.setItem(KEY_COOKIES, filtered.text);
+        syncCookieUI('');
+        el.cookiesMsg.className = 'ye-status ye-busy';
+        el.cookiesMsg.textContent = 'Kept ' + filtered.count + ' YouTube/Google cookies (removed ' + (filtered.total - filtered.count) + ' other sites). Verifying...';
+
+        try {
+          var res = await fetch(apiUrl('/api/verify-cookies'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cookies_txt: filtered.text })
+          });
+          var parsed = await safeReadJson(res);
+          if (res.ok && parsed.ok && parsed.data && parsed.data.logged_in) {
+            syncCookieUI(parsed.data.account_label || 'Logged In');
+            el.cookiesMsg.className = 'ye-status ye-ok';
+            el.cookiesMsg.textContent = 'Active YouTube session: ' + (parsed.data.account_label || 'Authenticated') + ' (' + parsed.data.cookie_count + ' YouTube cookies).';
+          } else if (res.status === 404) {
+            el.cookiesMsg.className = 'ye-status ye-err';
+            el.cookiesMsg.textContent = 'Your Render repo is still running the old server.py (which ignores browser cookies). Replace the files in GitHub with app.py + Dockerfile from the v2 ZIP so Render redeploys.';
+          } else {
+            el.cookiesMsg.className = 'ye-status ye-err';
+            el.cookiesMsg.textContent = (parsed.data && (parsed.data.message || parsed.data.error)) || 'Cookies saved, but YouTube session is logged out or expired. Re-export fresh cookies from Incognito.';
+          }
+        } catch (e) {
+          el.cookiesMsg.className = 'ye-status ye-ok';
+          el.cookiesMsg.textContent = 'Saved ' + filtered.count + ' YouTube cookies locally.';
+        }
+      }
+
+      function enableActionBar(enabled) {
+        el.dlQuickBtn.disabled = !enabled;
+        el.dlMenuBtn.disabled = !enabled;
+        el.mp3QuickBtn.disabled = !enabled || state.backendKind === 'uhd';
+        el.clipToggleBtn.disabled = !enabled;
+        el.thumbBtn.disabled = !enabled;
+        el.subToggleBtn.disabled = !enabled || state.backendKind === 'uhd';
+        el.loopBtn.disabled = !enabled;
+        el.streamModeBtn.disabled = !enabled || state.backendKind === 'uhd';
+      }
+
+      function renderFormats(info) {
+        el.tabVideo.innerHTML = '';
+        el.clipQuality.innerHTML = '<option value="best">Highest Quality (MP4)</option>';
+
+        var vList = info.video_formats || [];
+        if (vList.length === 0) {
+          el.tabVideo.innerHTML = '<div class="ye-video-meta">No 1080p+ video formats found.</div>';
+        } else {
+          el.dlQuickBtn.textContent = 'Download ' + vList[0].short_label;
+          vList.forEach(function (f) {
+            var opt = document.createElement('option');
+            opt.value = String(f.height);
+            opt.textContent = f.label + (f.fps >= 50 ? ' ' + f.fps + 'fps' : '');
+            el.clipQuality.appendChild(opt);
+
+            var badge = f.height >= 2160 ? '<span class="ye-badge-uhd">4K</span>' :
+                        f.height >= 1440 ? '<span class="ye-badge-uhd">2K</span>' :
+                        f.height >= 1080 ? '<span class="ye-badge-uhd">HD</span>' : '';
+
+            var item = document.createElement('div');
+            item.className = 'ye-fmt-item';
+            item.innerHTML =
+              '<div class="ye-fmt-left">' +
+                '<span class="ye-fmt-res">' + f.label + badge + '</span>' +
+                '<span class="ye-fmt-sub">MP4' + (f.fps ? ' &bull; ' + f.fps + 'fps' : '') + (f.size_text ? ' &bull; ' + f.size_text : '') + '</span>' +
+              '</div>' +
+              '<button type="button" class="ye-btn-sm ye-btn-green">Download</button>';
+            item.querySelector('button').addEventListener('click', function () {
+              triggerDownload({ mode: 'video', quality: String(f.height) }, f.label + ' MP4');
+            });
+            el.tabVideo.appendChild(item);
+          });
+        }
+
+        el.tabAudio.innerHTML = '';
+        (info.audio_formats || []).forEach(function (a) {
+          var item = document.createElement('div');
+          item.className = 'ye-fmt-item';
+          item.innerHTML =
+            '<div class="ye-fmt-left">' +
+              '<span class="ye-fmt-res">' + a.label + '</span>' +
+              '<span class="ye-fmt-sub">' + a.sub + '</span>' +
+            '</div>' +
+            '<button type="button" class="ye-btn-sm ye-btn-blue">Download</button>';
+          item.querySelector('button').addEventListener('click', function () {
+            triggerDownload({ mode: 'audio', quality: a.id }, a.label);
+          });
+          el.tabAudio.appendChild(item);
+        });
+
+        el.tabSubs.innerHTML = '';
+        var subs = info.subtitles || [];
+        if (subs.length === 0) {
+          el.tabSubs.innerHTML = '<div class="ye-video-meta">No subtitles detected for this video.</div>';
+        } else {
+          subs.forEach(function (sub) {
+            var item = document.createElement('div');
+            item.className = 'ye-fmt-item';
+            item.innerHTML =
+              '<div class="ye-fmt-left">' +
+                '<span class="ye-fmt-res">' + sub.label + '</span>' +
+                '<span class="ye-fmt-sub">SRT &bull; ' + (sub.auto ? 'Auto-generated' : 'Manual') + '</span>' +
+              '</div>' +
+              '<button type="button" class="ye-btn-sm">Download SRT</button>';
+            item.querySelector('button').addEventListener('click', function () {
+              triggerDownload({ mode: 'subtitle', sub_lang: sub.code, sub_auto: sub.auto }, 'Subtitles (' + sub.code + ')');
+            });
+            el.tabSubs.appendChild(item);
+          });
+        }
+
+        el.chaptersWrap.innerHTML = '';
+        (info.chapters || []).forEach(function (ch) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ye-chapter-chip';
+          btn.textContent = formatSeconds(ch.start_time) + ' - ' + formatSeconds(ch.end_time) + '  ' + ch.title;
+          btn.addEventListener('click', function () {
+            el.clipStart.value = formatSeconds(ch.start_time);
+            el.clipEnd.value = formatSeconds(ch.end_time);
+            seekPlayer(ch.start_time);
+          });
+          el.chaptersWrap.appendChild(btn);
+        });
+      }
+
+      function normalizeProbeToInfo(d) {
+        var fmts = (d.uhd_qualities || []).map(function (q) {
+          var shortL = q.tier >= 2160 ? '4K MP4' : q.tier >= 1440 ? '2K MP4' : '1080p MP4';
+          return {
+            height: q.tier,
+            label: q.label,
+            short_label: shortL,
+            fps: q.fps || 0,
+            size_text: ''
+          };
+        });
+        return {
+          id: d.id,
+          title: d.title,
+          uploader: '',
+          duration_string: d.duration_string || '',
+          view_count_text: '',
+          video_formats: fmts,
+          audio_formats: [],
+          chapters: d.chapters || [],
+          subtitles: []
+        };
+      }
+
+      function getCurrentPlayerTime() {
+        if (state.playMode === 'cookie_stream') return el.html5Slot.currentTime || 0;
+        if (state.ytPlayer && typeof state.ytPlayer.getCurrentTime === 'function') {
+          return state.ytPlayer.getCurrentTime() || 0;
+        }
+        return 0;
+      }
+
+      function seekPlayer(sec) {
+        if (state.playMode === 'cookie_stream') {
+          el.html5Slot.currentTime = sec;
+          el.html5Slot.play().catch(function () {});
+        } else if (state.ytPlayer && typeof state.ytPlayer.seekTo === 'function') {
+          state.ytPlayer.seekTo(sec, true);
+          state.ytPlayer.playVideo();
+        }
+      }
+
+      async function loadVideo() {
+        var vid = extractVideoId(el.urlInput.value);
+        if (!vid) {
+          setStatus('err', 'Please paste a valid YouTube video URL.');
+          return;
+        }
+        state.videoId = vid;
+        state.videoUrl = 'https://www.youtube.com/watch?v=' + vid;
+        state.playMode = 'embed';
+        el.streamModeBtn.textContent = 'Cookie Stream';
+        el.streamModeBtn.classList.remove('ye-chip-active');
+
+        mountEmbed(vid);
+        enableActionBar(false);
+        el.thumbBtn.disabled = false;
+        el.loopBtn.disabled = false;
+        el.videoTitle.textContent = 'Loading video details...';
+        el.videoMeta.textContent = 'ID: ' + vid;
+        setStatus('busy', 'Connecting to Render backend (may take 30-50s if Render was asleep)...');
+
+        try {
+          var res = await fetch(apiUrl('/api/info'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: state.videoUrl, cookies_txt: state.cookiesRaw })
+          });
+
+          // Automatic fallback if Render is currently running v3/v4 server.py (/api/probe)
+          if (res.status === 404) {
+            state.backendKind = 'uhd';
+            res = await fetch(apiUrl('/api/probe'), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ url: state.videoUrl, cookies_txt: state.cookiesRaw })
+            });
+            if (res.status === 405) {
+              res = await fetch(apiUrl('/api/probe?url=' + encodeURIComponent(state.videoUrl)));
+            }
+          }
+
+          var parsed = await safeReadJson(res);
+          if (!parsed.ok) {
+            el.videoTitle.textContent = 'YouTube Video (' + vid + ')';
+            setStatus('err', 'Render server returned an HTML page (status ' + res.status + '). Render may still be waking up or deploying—wait 30 seconds and click Watch again.');
+            return;
+          }
+
+          var data = parsed.data;
+          if (!res.ok || data.error) {
+            el.videoTitle.textContent = 'YouTube Video (' + vid + ')';
+            setStatus('err', data.error || 'Could not fetch formats. Try adding YouTube cookies above.');
+            return;
+          }
+
+          if (data.uhd_qualities && !data.video_formats) {
+            state.backendKind = 'uhd';
+            data = normalizeProbeToInfo(data);
+          }
+
+          state.videoInfo = data;
+          el.videoTitle.textContent = data.title || ('YouTube Video (' + vid + ')');
+          var parts = [];
+          if (data.uploader) parts.push(data.uploader);
+          if (data.view_count_text) parts.push(data.view_count_text + ' views');
+          if (data.duration_string) parts.push(data.duration_string);
+          el.videoMeta.textContent = parts.join('  •  ') || ('ID: ' + vid);
+
+          renderFormats(data);
+          enableActionBar(true);
+          setStatus('ok', 'Ready — click Download or Cut/Clip below the player.');
+        } catch (err) {
+          setStatus('err', 'Could not reach ' + state.serverUrl + ' (' + err.message + '). Check Render status and try again.');
+        }
+      }
+
+      async function triggerDownload(opts, label) {
+        if (!state.videoUrl) return;
+        setStatus('busy', 'Preparing ' + label + '...');
+        var body = Object.assign({
+          url: state.videoUrl,
+          cookies_txt: state.cookiesRaw
+        }, opts);
+
+        if (state.backendKind === 'uhd') {
+          if (body.quality === 'best') body.quality = 'best_uhd';
+          body.strict = false;
+        }
+
+        try {
+          var res = await fetch(apiUrl('/api/download'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          if (!res.ok) {
+            var parsedErr = await safeReadJson(res);
+            var errText = (parsedErr.ok && parsedErr.data && parsedErr.data.error)
+              ? parsedErr.data.error
+              : ('Download failed (HTTP ' + res.status + '). If Render timed out or was waking up, click again.');
+            setStatus('err', errText);
+            return;
+          }
+          var disp = res.headers.get('Content-Disposition') || '';
+          var m = disp.match(/filename\*=UTF-8''([^;]+)|filename="([^"]+)"/i);
+          var fname = m ? decodeURIComponent(m[1] || m[2]) : (state.videoId + '.mp4');
+
+          setStatus('busy', 'Saving ' + fname + '...');
+          var blob = await res.blob();
+          var bUrl = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = bUrl;
+          a.download = fname;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(bUrl); }, 60000);
+          setStatus('ok', 'Downloaded: ' + fname);
+        } catch (err) {
+          setStatus('err', 'Download error: ' + err.message);
+        }
+      }
+
+      document.querySelectorAll('#yt-ext-player .ye-tab').forEach(function (tabBtn) {
+        tabBtn.addEventListener('click', function () {
+          var target = tabBtn.getAttribute('data-tab');
+          document.querySelectorAll('#yt-ext-player .ye-tab').forEach(function (b) {
+            b.classList.toggle('ye-tab-active', b === tabBtn);
+          });
+          el.tabVideo.classList.toggle('ye-hidden', target !== 'video');
+          el.tabAudio.classList.toggle('ye-hidden', target !== 'audio');
+          el.tabSubs.classList.toggle('ye-hidden', target !== 'subs');
+        });
+      });
+
+      el.watchBtn.addEventListener('click', loadVideo);
+      el.urlInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') loadVideo(); });
+
+      el.cookiesToggle.addEventListener('click', function () {
+        el.cookiesDrawer.classList.toggle('ye-open');
+      });
+
+      el.serverToggle.addEventListener('click', function () {
+        el.serverDrawer.classList.toggle('ye-open');
+      });
+
+      el.saveServerBtn.addEventListener('click', function () {
+        state.serverUrl = el.serverInput.value.trim().replace(/\/+$/, '') || DEFAULT_SERVER_URL;
+        localStorage.setItem(KEY_SERVER, state.serverUrl);
+        checkServer();
+      });
+
+      el.uploadCookiesBtn.addEventListener('click', function () { el.uploadCookiesFile.click(); });
+      el.uploadCookiesFile.addEventListener('change', function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          el.cookiesInput.value = String(ev.target.result || '');
+          saveAndVerifyCookies();
+        };
+        reader.readAsText(f);
+        e.target.value = '';
+      });
+
+      el.saveCookiesBtn.addEventListener('click', saveAndVerifyCookies);
+      el.clearCookiesBtn.addEventListener('click', function () {
+        el.cookiesInput.value = '';
+        saveAndVerifyCookies();
+      });
+
+      el.dlQuickBtn.addEventListener('click', function () {
+        triggerDownload({ mode: 'video', quality: 'best' }, 'Highest Quality MP4');
+      });
+
+      el.dlMenuBtn.addEventListener('click', function () {
+        el.clipPanel.classList.remove('ye-open');
+        el.formatPanel.classList.toggle('ye-open');
+      });
+
+      el.mp3QuickBtn.addEventListener('click', function () {
+        triggerDownload({ mode: 'audio', quality: 'mp3_320' }, 'MP3 320 kbps');
+      });
+
+      el.subToggleBtn.addEventListener('click', function () {
+        el.clipPanel.classList.remove('ye-open');
+        el.formatPanel.classList.add('ye-open');
+        var subTab = document.querySelector('#yt-ext-player .ye-tab[data-tab="subs"]');
+        if (subTab) subTab.click();
+      });
+
+      el.clipToggleBtn.addEventListener('click', function () {
+        el.formatPanel.classList.remove('ye-open');
+        el.clipPanel.classList.toggle('ye-open');
+      });
+
+      el.grabStart.addEventListener('click', function () {
+        el.clipStart.value = formatSeconds(getCurrentPlayerTime());
+      });
+
+      el.grabEnd.addEventListener('click', function () {
+        el.clipEnd.value = formatSeconds(getCurrentPlayerTime());
+      });
+
+      el.clipDlVideo.addEventListener('click', function () {
+        var s = parseTimeToSec(el.clipStart.value);
+        var e = parseTimeToSec(el.clipEnd.value);
+        if (s === null || e === null || e <= s) {
+          setStatus('err', 'End time must be greater than Start time.');
+          return;
+        }
+        triggerDownload({
+          mode: 'video',
+          quality: el.clipQuality.value || 'best',
+          start_time: s,
+          end_time: e
+        }, 'Video Clip (' + formatSeconds(s) + '-' + formatSeconds(e) + ')');
+      });
+
+      el.clipDlMp3.addEventListener('click', function () {
+        var s = parseTimeToSec(el.clipStart.value);
+        var e = parseTimeToSec(el.clipEnd.value);
+        if (s === null || e === null || e <= s) {
+          setStatus('err', 'End time must be greater than Start time.');
+          return;
+        }
+        triggerDownload({
+          mode: 'audio',
+          quality: 'mp3_320',
+          start_time: s,
+          end_time: e
+        }, 'MP3 Clip (' + formatSeconds(s) + '-' + formatSeconds(e) + ')');
+      });
+
+      el.thumbBtn.addEventListener('click', function () {
+        if (!state.videoId) return;
+        var a = document.createElement('a');
+        if (state.backendKind === 'uhd') {
+          a.href = 'https://i.ytimg.com/vi/' + encodeURIComponent(state.videoId) + '/maxresdefault.jpg';
+          a.target = '_blank';
+        } else {
+          a.href = apiUrl('/api/thumbnail?id=' + encodeURIComponent(state.videoId));
+          a.download = state.videoId + '_thumbnail.jpg';
+        }
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setStatus('ok', 'Opening/downloading HD thumbnail...');
+      });
+
+      el.loopBtn.addEventListener('click', function () {
+        state.loopEnabled = !state.loopEnabled;
+        el.loopBtn.textContent = 'Loop: ' + (state.loopEnabled ? 'On' : 'Off');
+        el.loopBtn.classList.toggle('ye-chip-active', state.loopEnabled);
+        el.html5Slot.loop = state.loopEnabled;
+      });
+
+      el.streamModeBtn.addEventListener('click', function () {
+        if (state.playMode === 'embed') {
+          state.playMode = 'cookie_stream';
+          el.streamModeBtn.textContent = 'YouTube Embed';
+          el.streamModeBtn.classList.add('ye-chip-active');
+          mountCookieStream();
+        } else {
+          state.playMode = 'embed';
+          el.streamModeBtn.textContent = 'Cookie Stream';
+          el.streamModeBtn.classList.remove('ye-chip-active');
+          mountEmbed(state.videoId);
+          setStatus('ok', 'Switched to standard YouTube player.');
+        }
+      });
+
+      loadYouTubeApi();
+      syncCookieUI('');
+      checkServer().then(function (ok) {
+        if (ok && state.cookiesRaw) saveAndVerifyCookies();
+      });
+    })();
+  </script>
+</div>

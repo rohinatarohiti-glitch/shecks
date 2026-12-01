@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: yt-extension-style-player
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
