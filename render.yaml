@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: yt-uhd-cloud-engine
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: API_TOKEN
+        value: ""
